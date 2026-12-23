@@ -1,0 +1,14 @@
+\chapter{Существующие программные решения}
+\label{ch:review}
+
+Номера решений соответствуют строкам таблицы~\ref{tbl:comparison}.
+
+\textit{Системные и сетевые службы (1--7).} Fused Location Provider~\cite{googledev} и Core Location~\cite{appledev} объединяют ГНСС, датчики и сетевые измерения на смартфоне. Huawei Location Kit дополнительно поддерживает RTK в отдельных городах Китая~\cite{huaweilocation}. Google Geolocation API~\cite{googledev} и Яндекс Локатор~\cite{yandexlocator} оценивают положение по окружающим сетям. Qualcomm Aware Positioning поддерживает автономную работу~\cite{skyhook}. HERE также использует сетевые измерения для определения положения~\cite{herepositioning}.
+
+\textit{Высокоточное позиционирование (8--17).} RTKLIB обрабатывает кодовые и фазовые измерения в реальном времени и после съёмки~\cite{takasu2009}. GNSS Compare вычисляет координаты на Android~\cite{gnsscompare}, а GnssLogger сохраняет наблюдения для анализа на ПК~\cite{androiddev}. Lefebure NTRIP Client~\cite{lefebure}, SW Maps~\cite{swmaps} и Emlid Flow~\cite{emlidflow} передают поправки внешнему приёмнику. Trimble Catalyst использует приёмник DA2~\cite{trimblecatalyst}. PointPerfect обслуживает приёмники u-blox~\cite{pointperfect}, Skylark передаёт поправки совместимым чипсетам~\cite{swiftskylark}, а Polaris дополняет модуль FusionEngine~\cite{pointone}.
+
+\textit{Привязка к карте (18--23).} Google Roads~\cite{googledev} и Mapbox Map Matching~\cite{mapbox} обрабатывают трек на сервере. Mapbox Navigation SDK выполняет привязку при движении~\cite{mapbox}. OSRM~\cite{osrm}, Valhalla~\cite{valhalla} и GraphHopper~\cite{graphhopper} сопоставляют записанный трек с дорожной сетью OpenStreetMap.
+
+\textit{Помещения (24--27).} IndoorAtlas использует геомагнитные отпечатки~\cite{indooratlas}, а Situm объединяет Wi-Fi и BLE с инерциальными измерениями~\cite{situm}. Wi-Fi RTT измеряет расстояния до совместимых точек доступа~\cite{androiddev}. Anyplace сопоставляет наблюдения с радиокартой~\cite{anyplace}.
+
+\textit{Визуальная навигация (28--30).} ARCore Geospatial~\cite{googledev} и ARKit Location Anchors~\cite{appledev} определяют положение камеры по данным Google и Apple на территориях с покрытием. VINS-Mobile оценивает относительное перемещение по камере и IMU~\cite{li2017}.

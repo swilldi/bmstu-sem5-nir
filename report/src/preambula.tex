@@ -1,0 +1,144 @@
+\documentclass[a4paper, 14pt]{extreport}
+\usepackage{fontspec}
+\usepackage[english,russian]{babel}
+\usepackage{amsmath,float}
+\usepackage{graphicx}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{indentfirst}
+\usepackage{pdfpages}
+\usepackage{pdflscape}
+\usepackage{afterpage}
+\usepackage{flafter}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tabularray}
+\usepackage[figure,table]{totalcount}
+\usepackage{lastpage}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Отсылки: [1], несколько источников через точку с запятой [1; 4]
+% (ГОСТ Р 7.0.5-2008, п. 7.5.4); диапазоны не сжимаются
+\usepackage[nocompress]{cite}
+\renewcommand{\citepunct}{;\penalty\citepunctpenalty\ }
+% Список источников: номер с точкой с абзацного отступа, перенос строк
+% к левому полю, без дополнительных интервалов (ГОСТ 7.32-2017, п. 6.16)
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\renewenvironment{thebibliography}[1]{%
+	\list{\@biblabel{\@arabic\c@enumiv}}{%
+		\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}%
+		\setlength{\leftmargin}{0pt}\setlength{\itemindent}{1.25cm}%
+		\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}%
+		\def\makelabel##1{##1\ }%
+		\usecounter{enumiv}\let\p@enumiv\@empty
+		\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+	\sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.\@m}
+	{\def\@noitemerr{\@latex@warning{Empty `thebibliography' environment}}\endlist}
+\makeatother
+
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\urlstyle{same}
+\usepackage{accsupp}
+
+% В Times New Roman глиф точки с запятой соответствует также U+037E.
+% Для извлечения текста из PDF явно указываем U+003B в пояснениях к формулам.
+\newcommand{\formulaexplanationbreak}{%
+	\BeginAccSupp{method=hex,unicode,ActualText=003B};\EndAccSupp{}\\}
+
+% ГОСТ 7.32-2017, п. 6.1.1: Times New Roman, 14 пт, полуторный интервал
+\setmainfont{Times New Roman}
+% Математика гарнитурой, совместимой с Times
+\usepackage{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}
+
+\setlist{nosep}
+
+% Заголовки структурных элементов (РЕФЕРАТ, ВВЕДЕНИЕ, ЗАКЛЮЧЕНИЕ и т.д.):
+% по центру, прописными, без точки (ГОСТ 7.32-2017, п. 6.2.1)
+\newcommand{\ssr}[1]{\begin{center}
+		\large\bfseries{#1}
+	\end{center} \addcontentsline{toc}{chapter}{#1}  }
+% То же, но без записи в содержании (реферат, содержание)
+\newcommand{\ssrnotoc}[1]{\begin{center}
+		\large\bfseries{#1}
+	\end{center}}
+
+\makeatletter
+\renewcommand\LARGE{\@setfontsize\LARGE{22pt}{20}}
+\renewcommand\Large{\@setfontsize\Large{20pt}{20}}
+\renewcommand\large{\@setfontsize\large{16pt}{20}}
+\makeatother
+
+% Заголовки разделов: с абзацного отступа, полужирные, без точки после номера
+% (ГОСТ 7.32-2017, пп. 6.2.3, 6.2.4, 6.4.1)
+\titleformat{\chapter}[block]{\hspace{\parindent}\large\bfseries}{\thechapter}{0.5em}{\large\bfseries\raggedright}
+\titleformat{name=\chapter,numberless}[block]{\hspace{\parindent}}{}{0pt}{\large\bfseries\centering}
+\titleformat{\section}[block]{\hspace{\parindent}\large\bfseries}{\thesection}{0.5em}{\large\bfseries\raggedright}
+\titleformat{\subsection}[block]{\hspace{\parindent}\large\bfseries}{\thesubsection}{0.5em}{\large\bfseries\raggedright}
+\titlespacing{\chapter}{0pt}{-22pt}{10pt}
+\titlespacing*{name=\chapter,numberless}{0pt}{-40pt}{0pt}
+\titlespacing{\section}{0pt}{10pt}{10pt}
+\titlespacing{\subsection}{0pt}{10pt}{10pt}
+
+\setcounter{secnumdepth}{3}
+
+% Поля: левое 30, правое 15, верхнее и нижнее 20 мм (ГОСТ 7.32-2017, п. 6.1.1)
+\geometry{left=30mm, right=15mm, top=20mm, bottom=20mm}
+
+\onehalfspacing
+
+% запас растяжения пробелов, чтобы строки не вылезали за правое поле
+\setlength{\emergencystretch}{3em}
+
+% Перечисления (ГОСТ 7.32-2017, п. 6.4.6)
+\renewcommand{\theenumi}{\arabic{enumi}}
+\renewcommand{\labelenumi}{\arabic{enumi}\text{)}}
+\renewcommand{\labelenumii}{\asbuk{enumii}\text{)}}
+\def\labelitemi{--}
+\setlist[itemize]{leftmargin=1.25cm, itemindent=0.65cm}
+\setlist[enumerate]{leftmargin=1.25cm, itemindent=0.55cm}
+
+% Содержание с отточием во всех строках (ГОСТ 7.32-2017, п. 6.13)
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftchapfont}{\normalfont}
+\renewcommand{\cftchappagefont}{\normalfont}
+\setlength{\cftbeforechapskip}{0pt}
+
+% Подписи: «Рисунок 1.1 — Наименование» по центру под рисунком,
+% «Таблица 1.1 — Наименование» слева над таблицей (ГОСТ 7.32-2017, пп. 6.5.7, 6.6.3)
+\addto\captionsrussian{\renewcommand{\figurename}{Рисунок}}
+\DeclareCaptionLabelSeparator{dash}{~---~}
+\captionsetup{labelsep=dash}
+\captionsetup[figure]{justification=centering,labelsep=dash}
+\captionsetup[table]{labelsep=dash,justification=raggedright,singlelinecheck=off,skip=4pt}
+
+% Длинные таблицы (tabularray): «Продолжение таблицы N» при переносе
+\DefTblrTemplate{caption-tag}{default}{Таблица\nobreakspace\thetable}
+\DefTblrTemplate{caption-sep}{default}{~---~}
+\DefTblrTemplate{caption-text}{default}{\InsertTblrText{caption}}
+\DefTblrTemplate{conthead-text}{default}{}
+\DefTblrTemplate{contfoot-text}{default}{}
+\DefTblrTemplate{caption}{default}{%
+  \hbox{\UseTblrTemplate{caption-tag}{default}%
+  \UseTblrTemplate{caption-sep}{default}%
+  \UseTblrTemplate{caption-text}{default}}}
+\DefTblrTemplate{capcont}{default}{\hbox{Продолжение таблицы\nobreakspace\thetable}}
+\SetTblrStyle{caption}{halign=l}
+\SetTblrStyle{capcont}{halign=l}
+\SetTblrTemplate{caption-lot}{empty}
+% Внутри таблиц одинарный интервал
+\AtBeginEnvironment{tblr}{\setstretch{1}}
+\AtBeginEnvironment{longtblr}{\setstretch{1}}
+
+\graphicspath{{image/}}
+
+\parindent=1.25cm
+
+\frenchspacing
